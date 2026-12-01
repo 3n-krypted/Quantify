@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" id="theme-color" content="#f2f2f7" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      // Portfolio Live Demo Seeder + Parent Theme/Tab Bridge (runs strictly in demo sandbox, before app mount)
+      (function () {
+        try {
+          var params = new URLSearchParams(location.search);
+          var urlTheme = params.get('theme');
+          if (urlTheme === 'dark' || urlTheme === 'light') {
+            localStorage.setItem('loanwise_theme_v1', urlTheme);
+          }
+
+          var DEMO_SEED_VERSION = 'portfolio_demo_v2';
+          if (localStorage.getItem('quantify_portfolio_demo_seed') !== DEMO_SEED_VERSION) {
+            var now = new Date();
+            var pad = function (n) { return String(n).padStart(2, '0'); };
+            var relDate = function (days) {
+              var d = new Date(now.getTime() + days * 86400000);
+              return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+            };
+            var isoNow = now.toISOString();
+            var listId = 'demo-solana-2026';
+
+            var units = [
+              { id: 'demo-b-704', bldg: 'Tower B', unitNo: '704', unitType: '2-Bedroom', tlp: 4500000, misc: 350000, vat: 0, bankCharges: 0, turnoverFee: 0, tcp: 4850000, fa: 48.5, view: 'Amenity Pool', rfStudio: 20000, rf2br: 25000, rf: 25000, status: 'Available', listId: listId, createdAt: isoNow },
+              { id: 'demo-a-308', bldg: 'Tower A', unitNo: '308', unitType: 'Studio', tlp: 2520000, misc: 210000, vat: 0, bankCharges: 0, turnoverFee: 0, tcp: 2730000, fa: 24.0, view: 'Garden Courtyard', rfStudio: 20000, rf2br: 25000, rf: 20000, status: 'Available', listId: listId, createdAt: isoNow },
+              { id: 'demo-a-712', bldg: 'Tower A', unitNo: '712', unitType: '1-Bedroom', tlp: 3480000, misc: 270000, vat: 0, bankCharges: 0, turnoverFee: 0, tcp: 3750000, fa: 34.5, view: 'City Skyline', rfStudio: 20000, rf2br: 25000, rf: 20000, status: 'Available', listId: listId, createdAt: isoNow },
+              { id: 'demo-b-1202', bldg: 'Tower B', unitNo: '1202', unitType: '2-Bedroom', tlp: 4720000, misc: 365000, vat: 0, bankCharges: 0, turnoverFee: 0, tcp: 5085000, fa: 51.0, view: 'Sunset Bay', rfStudio: 20000, rf2br: 25000, rf: 25000, status: 'Available', listId: listId, createdAt: isoNow },
+              { id: 'demo-a-505', bldg: 'Tower A', unitNo: '505', unitType: 'Studio', tlp: 2600000, misc: 215000, vat: 0, bankCharges: 0, turnoverFee: 0, tcp: 2815000, fa: 24.5, view: 'Morning Sun', rfStudio: 20000, rf2br: 25000, rf: 20000, status: 'Reserved', listId: listId, createdAt: isoNow },
+              { id: 'demo-b-1508', bldg: 'Tower B', unitNo: '1508', unitType: '1-Bedroom', tlp: 3650000, misc: 285000, vat: 0, bankCharges: 0, turnoverFee: 0, tcp: 3935000, fa: 36.0, view: 'Mountain Ridge', rfStudio: 20000, rf2br: 25000, rf: 20000, status: 'Hold', listId: listId, createdAt: isoNow },
+              { id: 'demo-b-2201', bldg: 'Tower B', unitNo: 'PH-01', unitType: '2-Bedroom', tlp: 6150000, misc: 470000, vat: 0, bankCharges: 0, turnoverFee: 0, tcp: 6620000, fa: 68.0, view: 'Panoramic Skyline', rfStudio: 20000, rf2br: 25000, rf: 30000, status: 'Available', listId: listId, createdAt: isoNow },
+              { id: 'demo-a-204', bldg: 'Tower A', unitNo: '204', unitType: 'Studio', tlp: 2450000, misc: 200000, vat: 0, bankCharges: 0, turnoverFee: 0, tcp: 2650000, fa: 23.5, view: 'Amenity Pool', rfStudio: 20000, rf2br: 25000, rf: 20000, status: 'Sold', listId: listId, createdAt: isoNow }
+            ];
+
+            var metadata = {
+              fileName: 'Solana_Park_Residences_2026.xlsx',
+              uploadedAt: isoNow,
+              unitCount: units.length,
+              isCustom: true,
+              lists: [
+                {
+                  id: listId,
+                  name: 'Solana Park Residences',
+                  fileName: 'Solana_Park_Residences_2026.xlsx',
+                  uploadedAt: isoNow,
+                  kind: 'excel'
+                }
+              ]
+            };
+
+            var plans = [
+              {
+                id: 'demo-plan-bank-1090',
+                source: 'manual',
+                title: 'Bank 10/90 Promo',
+                unitModel: '2-Bedroom',
+                sourceTlp: 4500000,
+                sourceUnitNo: '704',
+                listId: listId,
+                isActive: true,
+                confidence: 'high',
+                headline: {
+                  netTcp: { amount: 4850000, label: 'Net TCP' },
+                  payNow: { amount: 25000, label: 'Reservation', sublabel: 'Deductible from 10% DP' },
+                  monthly: { amount: 19167, label: 'Monthly Equity', months: 24 },
+                  loanable: { amount: 4365000, label: 'Bank loan', percent: 90 }
+                },
+                receipt: [
+                  { label: 'Total List Price', amount: 4500000, kind: 'base' },
+                  { label: 'Misc & Transfer Fees', amount: 350000, kind: 'fee' },
+                  { label: 'Net Total Contract Price', amount: 4850000, kind: 'total' },
+                  { label: 'Reservation Fee', amount: 25000, kind: 'payment' },
+                  { label: 'Net 10% Equity (24 mos)', amount: 460000, kind: 'payment' },
+                  { label: '90% Bank Financing', amount: 4365000, kind: 'loan' }
+                ],
+                amortizations: [
+                  { years: 20, monthly: 33842, requiredIncome: 112806 },
+                  { years: 15, monthly: 39234, requiredIncome: 130780 },
+                  { years: 10, monthly: 50681, requiredIncome: 168938 }
+                ],
+                createdAt: isoNow,
+                updatedAt: isoNow
+              },
+              {
+                id: 'demo-plan-pagibig-1090',
+                source: 'manual',
+                title: 'Pag-IBIG 10/90 (30 yrs)',
+                unitModel: '2-Bedroom',
+                sourceTlp: 4500000,
+                sourceUnitNo: '704',
+                listId: listId,
+                isActive: true,
+                confidence: 'high',
+                headline: {
+                  netTcp: { amount: 4850000, label: 'Net TCP' },
+                  payNow: { amount: 25000, label: 'Reservation', sublabel: 'Deductible from 10% DP' },
+                  monthly: { amount: 19167, label: 'Monthly Equity', months: 24 },
+                  loanable: { amount: 4365000, label: 'Pag-IBIG loan', percent: 90 }
+                },
+                receipt: [
+                  { label: 'Total List Price', amount: 4500000, kind: 'base' },
+                  { label: 'Misc & Transfer Fees', amount: 350000, kind: 'fee' },
+                  { label: 'Net Total Contract Price', amount: 4850000, kind: 'total' },
+                  { label: 'Reservation Fee', amount: 25000, kind: 'payment' },
+                  { label: 'Net 10% Equity (24 mos)', amount: 460000, kind: 'payment' },
+                  { label: '90% Pag-IBIG Financing', amount: 4365000, kind: 'loan' }
+                ],
+                amortizations: [
+                  { years: 30, monthly: 26876, requiredIncome: 76789 },
+                  { years: 25, monthly: 28795, requiredIncome: 82270 },
+                  { years: 20, monthly: 31905, requiredIncome: 91157 }
+                ],
+                createdAt: isoNow,
+                updatedAt: isoNow
+              },
+              {
+                id: 'demo-plan-deferred-24',
+                source: 'manual',
+                title: 'Deferred Cash · 0% Interest',
+                unitModel: '2-Bedroom',
+                sourceTlp: 4500000,
+                sourceUnitNo: '704',
+                listId: listId,
+                isActive: true,
+                confidence: 'high',
+                headline: {
+                  netTcp: { amount: 4850000, label: 'Net TCP' },
+                  payNow: { amount: 25000, label: 'Reservation', sublabel: 'Deductible from balance' },
+                  monthly: { amount: 201042, label: 'Monthly (0%)', months: 24 },
+                  loanable: { amount: null, label: 'Loanable', percent: null }
+                },
+                receipt: [
+                  { label: 'Total List Price', amount: 4500000, kind: 'base' },
+                  { label: 'Misc & Transfer Fees', amount: 350000, kind: 'fee' },
+                  { label: 'Net Total Contract Price', amount: 4850000, kind: 'total' },
+                  { label: 'Reservation Fee', amount: 25000, kind: 'payment' },
+                  { label: 'Balance Payable in 24 Mos', amount: 4825000, kind: 'payment' }
+                ],
+                amortizations: [],
+                createdAt: isoNow,
+                updatedAt: isoNow
+              },
+              {
+                id: 'demo-plan-spot-cash',
+                source: 'manual',
+                title: 'Spot Cash · 8% Discount',
+                unitModel: '2-Bedroom',
+                sourceTlp: 4500000,
+                sourceUnitNo: '704',
+                listId: listId,
+                isActive: true,
+                confidence: 'high',
+                headline: {
+                  netTcp: { amount: 4490000, label: 'Net TCP' },
+                  payNow: { amount: 25000, label: 'Reservation', sublabel: 'Balance within 30 days' },
+                  monthly: { amount: null, label: 'Monthly', months: null },
+                  loanable: { amount: null, label: 'Loanable', percent: null }
+                },
+                receipt: [
+                  { label: 'Total List Price', amount: 4500000, kind: 'base' },
+                  { label: '8% Spot Cash Discount', amount: 360000, kind: 'discount' },
+                  { label: 'Misc & Transfer Fees', amount: 350000, kind: 'fee' },
+                  { label: 'Net Total Contract Price', amount: 4490000, kind: 'total' },
+                  { label: 'Reservation Fee', amount: 25000, kind: 'payment' },
+                  { label: 'Balance Due in 30 Days', amount: 4465000, kind: 'lumpsum' }
+                ],
+                amortizations: [],
+                createdAt: isoNow,
+                updatedAt: isoNow
+              }
+            ];
+
+            var clients = [
+              {
+                id: 'demo-client-1',
+                name: 'Camille Soriano',
+                phone: '0917 842 1904',
+                source: 'referral',
+                unit: 'Tower B · 704',
+                plan: 'Bank 10/90 Promo',
+                unitId: 'demo-b-704',
+                planId: 'demo-plan-bank-1090',
+                stage: 'quoted',
+                followUp: relDate(0),
+                notes: 'Prefers amenity pool view. Reviewing 15-yr vs 20-yr BPI estimate with spouse.',
+                history: [{ stage: 'inquiry', at: isoNow }, { stage: 'quoted', at: isoNow }],
+                createdAt: isoNow,
+                updatedAt: isoNow
+              },
+              {
+                id: 'demo-client-2',
+                name: 'Paolo Mendoza',
+                phone: '0918 530 4412',
+                source: 'content',
+                unit: 'Tower A · 712',
+                plan: 'Pag-IBIG 10/90 (30 yrs)',
+                unitId: 'demo-a-712',
+                planId: 'demo-plan-pagibig-1090',
+                stage: 'siteVisit',
+                followUp: relDate(2),
+                notes: 'OFW buyer based in Singapore; brother joining Saturday showroom viewing.',
+                history: [{ stage: 'inquiry', at: isoNow }, { stage: 'siteVisit', at: isoNow }],
+                createdAt: isoNow,
+                updatedAt: isoNow
+              },
+              {
+                id: 'demo-client-3',
+                name: 'Dr. Alyssa Reyes',
+                phone: '0927 611 9083',
+                source: 'site',
+                unit: 'Tower A · 505',
+                plan: 'Spot Cash · 8% Discount',
+                unitId: 'demo-a-505',
+                planId: 'demo-plan-spot-cash',
+                stage: 'reserved',
+                followUp: relDate(5),
+                notes: 'Reservation fee paid. Preparing buyer info sheet & PDC checklist.',
+                history: [{ stage: 'inquiry', at: isoNow }, { stage: 'siteVisit', at: isoNow }, { stage: 'reserved', at: isoNow }],
+                createdAt: isoNow,
+                updatedAt: isoNow
+              }
+            ];
+
+            localStorage.setItem('loanwise_inventory_store_v2', JSON.stringify(units));
+            localStorage.setItem('loanwise_inventory_metadata_v2', JSON.stringify(metadata));
+            localStorage.setItem('quantify_payment_plans_v2', JSON.stringify(plans));
+            localStorage.setItem('loanwise_unit_types_v5', JSON.stringify(['2-Bedroom', '1-Bedroom', 'Studio']));
+            localStorage.setItem('quantify_clients_v1', JSON.stringify(clients));
+            localStorage.setItem('loanwise_selected_unit_v1', 'demo-b-704');
+            localStorage.setItem('loanwise_tutorial_seen_v1', '1');
+            localStorage.setItem('quantify_pipeline_hint_done_v1', '1');
+            localStorage.setItem('quantify_portfolio_demo_seed', DEMO_SEED_VERSION);
+          }
+
+          window.addEventListener('message', function (ev) {
+            if (!ev.data || typeof ev.data !== 'object') return;
+            if (ev.data.type === 'quantify-demo-theme') {
+              var dark = ev.data.theme === 'dark';
+              localStorage.setItem('loanwise_theme_v1', dark ? 'dark' : 'light');
+              var root = document.documentElement;
+              var canvas = dark ? '#020617' : '#f2f2f7';
+              root.classList.toggle('dark', dark);
+              root.style.colorScheme = dark ? 'dark' : 'light';
+              root.style.backgroundColor = canvas;
+              var tc = document.getElementById('theme-color');
+              if (tc) tc.setAttribute('content', canvas);
+              window.dispatchEvent(new StorageEvent('storage', { key: 'loanwise_theme_v1', newValue: dark ? 'dark' : 'light' }));
+            }
+            if (ev.data.type === 'quantify-demo-tab') {
+              var want = String(ev.data.tab || '').toLowerCase();
+              var direct = document.querySelector('[data-tour="tab-' + want + '"]');
+              if (direct) { direct.click(); return; }
+              var navBtns = Array.prototype.slice.call(document.querySelectorAll('nav button'));
+              var match = navBtns.find(function (b) {
+                var txt = (b.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+                return txt.indexOf(want) !== -1;
+              });
+              if (match) match.click();
+            }
+            if (ev.data.type === 'quantify-demo-reset') {
+              localStorage.removeItem('quantify_portfolio_demo_seed');
+              location.reload();
+            }
+          });
+        } catch (e) {}
+      })();
+    </script>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('loanwise_theme_v1');
+          var phone = (navigator.userAgent.match(/QuantifyPhoneTheme\/(dark|light)/) || [])[1];
+          var dark = saved ? saved === 'dark' : phone ? phone === 'dark' : false;
+          var root = document.documentElement;
+          var canvas = dark ? '#020617' : '#f2f2f7';
+          root.classList.toggle('dark', dark);
+          root.style.colorScheme = dark ? 'dark' : 'light';
+          root.style.backgroundColor = canvas;
+          var themeColor = document.getElementById('theme-color');
+          if (themeColor) themeColor.setAttribute('content', canvas);
+        } catch (e) {}
+      })();
+    </script>
+    <title>Quantify — Live Interactive Demo</title>
+    <style>
+      /* Hide clunky desktop browser scrollbars inside the mobile/desktop live demo for a native iOS/Android feel */
+      html, body, * {
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
+      }
+      html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar {
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+      }
+      .demo-back-pill {
+        position: fixed;
+        top: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 9999;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 36px;
+        padding: 0 14px;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.86);
+        backdrop-filter: blur(18px) saturate(180%);
+        -webkit-backdrop-filter: blur(18px) saturate(180%);
+        border: 1px solid rgba(15, 23, 42, 0.12);
+        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.10);
+        color: #0f172a;
+        font: 600 13px/1 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        text-decoration: none;
+        transition: transform 150ms cubic-bezier(0.32, 0.72, 0, 1), background-color 150ms ease;
+      }
+      .demo-back-pill:hover { background: rgba(255, 255, 255, 0.96); }
+      .demo-back-pill:active { transform: translateX(-50%) scale(0.96); }
+      html.dark .demo-back-pill {
+        background: rgba(17, 24, 39, 0.84);
+        border-color: rgba(255, 255, 255, 0.14);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        color: #f8fafc;
+      }
+      @media (max-width: 640px) {
+        .demo-back-pill {
+          top: auto;
+          left: auto;
+          right: 14px;
+          bottom: 84px;
+          transform: none;
+        }
+        .demo-back-pill:active { transform: scale(0.96); }
+      }
+    </style>
+    <script>
+      // Show a clean "Back to Portfolio" pill only when demo/index.html is opened standalone (not inside the portfolio iframe)
+      window.addEventListener('DOMContentLoaded', function () {
+        if (window.self === window.top) {
+          var a = document.createElement('a');
+          a.className = 'demo-back-pill';
+          a.href = '../index.html#demo';
+          a.innerHTML = '<span aria-hidden="true">←</span> Back to Portfolio';
+          document.body.appendChild(a);
+        }
+      });
+    </script>
+    <script type="module" crossorigin src="./assets/index-ChjmnL1i.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DBZuUEcr.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

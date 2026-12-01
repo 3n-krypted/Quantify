@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <defs>
+    <linearGradient id="quantify-favicon-fill" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#14b8a6"/>
+      <stop offset="0.55" stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#115e59"/>
+    </linearGradient>
+    <linearGradient id="quantify-favicon-shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="36" height="36" rx="8" fill="url(#quantify-favicon-fill)"/>
+  <rect width="36" height="36" rx="8" fill="url(#quantify-favicon-shine)"/>
+  <g fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="17" cy="17" r="9"/>
+    <line x1="23.6" y1="23.6" x2="27.2" y2="27.2"/>
+    <polyline points="12.5,17.5 17,13.2 21.5,17.5"/>
+    <polyline points="14,17 14,21.5 20,21.5 20,17"/>
+  </g>
+</svg>
